@@ -1,0 +1,43 @@
+# Build output and downloaded dependencies
+/dist/
+/frontend/dist/
+/frontend/node_modules/
+*.syso
+*.exe
+*.app/
+*.dmg
+*.zip
+*.test
+coverage.out
+*.prof
+__pycache__/
+*.py[cod]
+
+# Local data, credentials and signing material
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.mobileprovision
+*.log
+*.jsonl
+/.agents/
+/.skills/
+/skills-lock.json
+/settings.json
+/history/
+/removed/
+/backups/
+/repairs/
+/tmp/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp

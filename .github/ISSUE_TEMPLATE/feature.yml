@@ -1,0 +1,19 @@
+name: Feature request
+description: Suggest a change to a workflow.
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: workflow
+    attributes:
+      label: What are you trying to do?
+      description: Explain the task, agent and platform. Chinese and English are both welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What would make it easier?
+      description: Describe the desired behavior and anything you have already tried.
+    validations:
+      required: true
