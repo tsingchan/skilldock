@@ -34,7 +34,7 @@ function New-SkillDockWindowsPackage([string]$Binary, [string]$Version) {
         $zip = [IO.Compression.ZipFile]::Open($tmp, 'Create')
         try {
             [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, (Resolve-Path $Binary).Path, 'SkillDock.exe') | Out-Null
-            foreach ($file in 'LICENSE','README.md','README.zh-CN.md','THIRD_PARTY_NOTICES.md',
+            foreach ($file in 'LICENSE','README.md','README.en.md','THIRD_PARTY_NOTICES.md',
                 'SECURITY.md','CONTRIBUTING.md','CODE_OF_CONDUCT.md','CHANGELOG.md',
                 'frontend/public/assets/skilldock.png','docs/development.md','docs/privacy.md',
                 'docs/images/overview.png','docs/images/diff.png','docs/images/activity.png',

@@ -99,7 +99,7 @@ def package(bundle, output):
             mode = 0o755 if file.parent.name == "MacOS" else 0o644
             entry.external_attr = (stat.S_IFREG | mode) << 16
             archive.writestr(entry, file.read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
-        for name in ("LICENSE", "README.md", "README.zh-CN.md", "THIRD_PARTY_NOTICES.md",
+        for name in ("LICENSE", "README.md", "README.en.md", "THIRD_PARTY_NOTICES.md",
                      "SECURITY.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "CHANGELOG.md",
                      "frontend/public/assets/skilldock.png", "docs/development.md", "docs/privacy.md",
                      "docs/images/overview.png", "docs/images/diff.png", "docs/images/activity.png",
