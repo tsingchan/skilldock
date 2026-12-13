@@ -29,8 +29,9 @@ def build_slice(arch, directory, cross):
     tags = "production,purego" if cross else "production"
     env = dict(os.environ, GOOS="darwin", GOARCH=arch,
                CGO_ENABLED="0" if cross else "1", MACOSX_DEPLOYMENT_TARGET="12.0")
+    flags = "-s -w" if cross else "-s -w -extldflags=-mmacosx-version-min=12.0"
     run("go", "build", "-trimpath", "-buildvcs=false", "-tags", tags,
-        "-ldflags", "-s -w", "-o", path, ".", env=env)
+        "-ldflags", flags, "-o", path, ".", env=env)
     return path
 
 
@@ -142,7 +143,11 @@ def main():
         else:
             run("codesign", "--force", "--sign", "-", bundle)
             run("codesign", "--verify", "--deep", "--strict", bundle)
-            run("lipo", "-verify_arch", "arm64", "x86_64", binary)
+            # lipo treats everything after -verify_arch as an architecture.
+            run("lipo", binary, "-verify_arch", "arm64", "x86_64")
+            actual = subprocess.check_output([binary, "-version"], cwd=ROOT, text=True).strip()
+            if actual != VERSION:
+                raise ValueError(f"Expected SkillDock {VERSION}, got {actual!r}")
         output = dist / f"SkillDock-{VERSION}-macos-universal.zip"
         archive = stage / output.name
         package(bundle, archive)
